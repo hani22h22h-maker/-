@@ -1,0 +1,6 @@
+{
+  "name": "محاسبي الذكي",
+  "description": "تطبيق محاسبة ذكي باللغة العربية مدعوم بالذكاء الاصطناعي لتسجيل القيود والمصاريف وتحليل الفواتير والتقارير المالية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

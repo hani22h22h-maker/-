@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">محاسبي الذكي</string>
+    <string name="app_tagline">إدارة مالية ومحاسبة مدعومة بالذكاء الاصطناعي</string>
+    <string name="sign_in_google">المتابعة بحساب Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_ledger">القيود</string>
+    <string name="tab_advisor">المستشار</string>
+    <string name="tab_reports">التقارير</string>
+    <string name="net_balance">صافي الرصيد</string>
+    <string name="total_income">الإيرادات</string>
+    <string name="total_expenses">المصاريف</string>
+    <string name="smart_entry">تسجيل ذكي</string>
+    <string name="scan_receipt">مسح فاتورة</string>
+    <string name="add_transaction">قيد جديد</string>
+    <string name="edit_transaction">تعديل القيد</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="settings">الإعدادات</string>
+    <string name="recent_transactions">أحدث القيود</string>
+    <string name="no_transactions">لا توجد قيود مسجلة بعد</string>
+    <string name="no_transactions_hint">اضغط على زر الإضافة أو استخدم التسجيل الذكي أو مسح الفاتورة للبدء</string>
+    <string name="ai_report_title">تحليل مالي ذكي</string>
+    <string name="generate_ai_report">إنشاء تقرير بالذكاء الاصطناعي</string>
+    <string name="advisor_title">المستشار المحاسبي الذكي</string>
+    <string name="advisor_hint">اسألني عن مصاريفك، أرباحك، أو أي قيد محاسبي…</string>
+    <string name="clear_chat">مسح المحادثة</string>
+</resources>

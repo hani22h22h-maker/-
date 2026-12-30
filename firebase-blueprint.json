@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Accounting profile and currency settings for an authenticated user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["SAR", "AED", "EGP", "JOD", "KWD", "QAR", "BHD", "OMR", "USD", "EUR", "TRY", "SYP", "LBP", "IQD"],
+          "description": "Active ISO currency code"
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Optional business or ledger name"
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Optional monthly expense budget target"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "currency", "createdAt", "updatedAt"]
+    },
+    "TransactionItem": {
+      "title": "TransactionItem",
+      "description": "Income or expense accounting ledger entry",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this transaction"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description of the transaction"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total monetary amount (> 0)"
+        },
+        "taxAmount": {
+          "type": "number",
+          "description": "Optional VAT or tax component"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Ledger entry direction"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "SALES", "SERVICES", "SALARY", "INVESTMENT", "OTHER_INCOME",
+            "RENT", "UTILITIES", "SALARIES_PAID", "SUPPLIES", "MARKETING",
+            "TRANSPORT", "FOOD", "TAXES", "MAINTENANCE", "SOFTWARE", "OTHER_EXPENSE"
+          ],
+          "description": "Accounting category"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH", "CARD", "BANK_TRANSFER", "WALLET"],
+          "description": "Payment method"
+        },
+        "partyName": {
+          "type": "string",
+          "description": "Optional customer or vendor name"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "description": "Optional invoice or receipt number"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional accounting notes"
+        },
+        "entrySource": {
+          "type": "string",
+          "enum": ["MANUAL", "AI_TEXT", "AI_RECEIPT"],
+          "description": "How this entry was created"
+        },
+        "transactionDateMillis": {
+          "type": "integer",
+          "description": "Business date of the transaction in epoch milliseconds"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId", "title", "amount", "type", "category",
+        "paymentMethod", "entrySource", "transactionDateMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message in the user's AI accountant chat session",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this message"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ASSISTANT"],
+          "description": "Speaker role"
+        },
+        "content": {
+          "type": "string",
+          "description": "Arabic or multilingual message body"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User accounting profile and currency configuration"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/TransactionItem" },
+      "description": "Per-user ledger transactions and invoice records"
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Per-user AI accountant conversation history"
+    }
+  }
+}
